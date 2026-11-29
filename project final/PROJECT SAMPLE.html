@@ -417,7 +417,7 @@
 
         if (!sessionData) {
             alert("Session expired or invalid! Please log in.");
-            window.location.href = "login page.html";
+            window.location.href = "index.html";
         }
 
         const currentUser = JSON.parse(sessionData);
@@ -431,7 +431,7 @@
 
         function logout() {
             localStorage.removeItem("activeSession");
-            window.location.href = "login page.html";
+            window.location.href = "index.html";
         }
     </script>
 
