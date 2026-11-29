@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Login & Table Setup</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f8f9fa; }
+        .container { width: 320px; margin: 60px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 90%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #218838; }
+        .hidden { display: none; }
+        .table-section { background: #e9ecef; padding: 12px; border-radius: 6px; margin-bottom: 15px; }
+        .table-section label { font-size: 14px; font-weight: bold; color: #333; display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div class="container" id="loginPage">
+        <h2>Restaurant Login</h2>
+
+        <!-- Table Selection Input (Only on Login) -->
+        <div class="table-section">
+            <label for="tableInputLogin">📍 Enter Table Number:</label>
+            <input type="number" id="tableInputLogin" min="1" placeholder="e.g. 5">
+        </div>
+        
+        <input type="tel" id="loginPhone" placeholder="Mobile / WhatsApp Number">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()">Login to View Menu</button>
+        <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+    </div>
+
+    <!-- Register Page -->
+    <div class="container hidden" id="registerPage">
+        <h2>Register</h2>
+
+        <input type="text" id="regName" placeholder="Full Name">
+        <input type="tel" id="regPhone" placeholder="Mobile / WhatsApp Number">
+        <input type="password" id="regPass" placeholder="Password">
+        <button onclick="register()">Register & Proceed</button>
+        <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+
+    <script>
+        // 1. Check if Table Number comes directly from URL query parameter (e.g., login.html?table=8)
+        const urlParams = new URLSearchParams(window.location.search);
+        let urlTable = urlParams.get('table');
+
+        // Pre-fill the login table input if URL parameter exists or previous table was saved
+        let savedTable = urlTable || localStorage.getItem("currentTable") || "";
+        if (savedTable) {
+            document.getElementById("tableInputLogin").value = savedTable;
+        }
+
+        function showRegister() {
+            document.getElementById("loginPage").classList.add("hidden");
+            document.getElementById("registerPage").classList.remove("hidden");
+        }
+
+        function showLogin() {
+            document.getElementById("registerPage").classList.add("hidden");
+            document.getElementById("loginPage").classList.remove("hidden");
+        }
+
+        function register() {
+            let name = document.getElementById("regName").value.trim();
+            let phone = document.getElementById("regPhone").value.trim();
+            let pass = document.getElementById("regPass").value.trim();
+
+            if (name && phone && pass) {
+                // Save user credentials using phone as key
+                let userData = { name: name, phone: phone, pass: pass };
+                localStorage.setItem("user_" + phone, JSON.stringify(userData));
+
+                alert("Registration Successful! Please login.");
+                showLogin();
+            } else {
+                alert("Please fill in all registration fields.");
+            }
+        }
+
+        function login() {
+            let table = document.getElementById("tableInputLogin").value.trim();
+            let phone = document.getElementById("loginPhone").value.trim();
+            let pass = document.getElementById("loginPass").value.trim();
+
+            if (!table) {
+                alert("Please enter your Table Number before logging in.");
+                return;
+            }
+
+            let storedUserData = localStorage.getItem("user_" + phone);
+
+            if (storedUserData) {
+                let user = JSON.parse(storedUserData);
+                if (user.pass === pass) {
+                    // Update & save session table number
+                    localStorage.setItem("currentTable", table);
+
+                    // Create active session object with table info
+                    let sessionData = {
+                        name: user.name,
+                        phone: user.phone,
+                        table: table
+                    };
+                    localStorage.setItem("activeSession", JSON.stringify(sessionData));
+
+                    // Redirect to menu page
+                    window.location.href = "PROJECT SAMPLE.html";
+                    return;
+                }
+            }
+            alert("Invalid Mobile Number or Password!");
+        }
+    </script>
+</body>
+</html>

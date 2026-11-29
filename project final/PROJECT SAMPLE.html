@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-repeat: no-repeat;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .user-bar {
+            background: #222;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .user-bar button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .user-bar button:hover {
+            background: #bd2130;
+        }
+
+        header {
+            background: #ff6600;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px 6px 0 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav button {
+            color: white;
+            background-color: transparent;
+            border: 1px solid white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        nav button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff6600;
+        }
+
+        .sub-header {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            margin: 15px 0 5px 0;
+            border-left: 4px solid #ff6600;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .sub-header.veg {
+            border-left-color: #28a745;
+            color: #28a745;
+        }
+
+        .sub-header.nonveg {
+            border-left-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .menu-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item h3 {
+            font-size: 16px;
+            margin: 3px 0;
+        }
+
+        .menu-item p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        .add-to-cart {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #222;
+            color: white;
+            margin-top: 20px;
+            border-radius: 0 0 6px 6px;
+        }
+
+        .cart {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1f3f5;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .cart h2 {
+            color: #ff6600;
+            margin-top: 0;
+        }
+
+        .remove-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        #clear-cart, #confirm-order {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-weight: bold;
+        }
+
+        #clear-cart {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        #confirm-order {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .total-amount {
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .daily-specials {
+            background-color: #f8e2b4;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .terms {
+            margin-top: 15px;
+            padding: 10px;
+            background: #333;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 20px 0;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        #order-confirmation {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #ff6600;
+            margin-top: 20px;
+        }
+
+        #order-confirmation button {
+            padding: 10px 15px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .btn-ok {
+            background: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="user-bar">
+        <h2>Delicious Bites</h2>
+        <div id="userInfoDisplay">Loading user session...</div>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Restaurant Menu</h1>
+            <nav>
+                <button onclick="showCategory('starters')">🥗 Starters</button>
+                <button onclick="showCategory('main-course')">🍛 Main Course</button>
+                <button onclick="showCategory('desserts')">🍰 Desserts</button>
+                <button onclick="showCategory('drinks')">🥤 Drinks</button>
+            </nav>
+        </header>
+
+        <div class="image-grid">
+            <img src="https://images.unsplash.com/photo-1569058242276-0bc3e078cf86?q=80&w=2070&auto=format&fit=crop" alt="Food 1">
+            <img src="https://images.unsplash.com/photo-1630409346824-4f0e7b080087?q=80&w=2146&auto=format&fit=crop" alt="Food 2">
+            <img src="https://plus.unsplash.com/premium_photo-1667546202654-e7574a20872c?q=80&w=2073&auto=format&fit=crop" alt="Food 3">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=2157&auto=format&fit=crop" alt="Food 4">
+        </div>
+
+        <div class="daily-specials">
+            <h2 style="margin: 0 0 5px 0;">Today's Special</h2>
+            <p style="margin: 0;">Try our Authentic Andhra Chicken Biryani for only ₹380!</p>
+        </div>
+
+        <!-- STARTERS (VEG 10 + NON-VEG 10) -->
+        <section id="starters" class="menu-category">
+            <h2>Starters</h2>
+
+            <div class="sub-header veg">🟢 Vegetarian Starters</div>
+            <div class="menu-item"><div><h3>1. Punugulu <span>₹99</span></h3><p>Crispy urad dal fritters with ginger chutney.</p></div><button class="add-to-cart" data-item="Punugulu" data-price="99">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>2. Mirchi Bajji <span>₹110</span></h3><p>Spicy fried chilli bajjis with onion masala.</p></div><button class="add-to-cart" data-item="Mirchi Bajji" data-price="110">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>3. Gobi 65 <span>₹249</span></h3><p>Crispy cauliflower toss-fried with curry leaves.</p></div><button class="add-to-cart" data-item="Gobi 65" data-price="249">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>4. Paneer Majestic <span>₹299</span></h3><p>Spiced paneer strips fried in curd & garlic gravy.</p></div><button class="add-to-cart" data-item="Paneer Majestic" data-price="299">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>5. Vegetable Samosas <span>₹120</span></h3><p>Crispy pastry filled with spiced potatoes & peas.</p></div><button class="add-to-cart" data-item="Vegetable Samosas" data-price="120">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>6. Onion Rings <span>₹150</span></h3><p>Golden crispy battered onion rings.</p></div><button class="add-to-cart" data-item="Onion Rings" data-price="150">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>7. Veg Spring Rolls <span>₹199</span></h3><p>Crispy fried rolls stuffed with seasoned vegetables.</p></div><button class="add-to-cart" data-item="Veg Spring Rolls" data-price="199">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>8. Corn Manchurian <span>₹220</span></h3><p>Sweet corn fried and tossed in Indo-Chinese sauce.</p></div><button class="add-to-cart" data-item="Corn Manchurian" data-price="220">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>9. Aloo Tikki <span>₹130</span></h3><p>Spiced potato patties served with mint chutney.</p></div><button class="add-to-cart" data-item="Aloo Tikki" data-price="130">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>10. Hara Bhara Kabab <span>₹240</span></h3><p>Pan-fried patties made of spinach, peas, and potatoes.</p></div><button class="add-to-cart" data-item="Hara Bhara Kabab" data-price="240">Add to Cart</button></div>
+
+            <div class="sub-header nonveg">🔴 Non-Vegetarian Starters</div>
+            <div class="menu-item"><div><h3>1. Chicken 65 <span>₹320</span></h3><p>Spicy deep-fried chicken tossed with green chillies.</p></div><button class="add-to-cart" data-item="Chicken 65" data-price="320">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>2. Royyala Vepudu (Prawn Fry) <span>₹549</span></h3><p>Traditional Andhra style spicy prawn roast.</p></div><button class="add-to-cart" data-item="Royyala Vepudu" data-price="549">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>3. Chicken Wings <span>₹399</span></h3><p>Spicy fried chicken wings in chilli sauce.</p></div><button class="add-to-cart" data-item="Chicken Wings" data-price="399">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>4. Mutton Keema Balls <span>₹480</span></h3><p>Deep-fried minced mutton meatballs with spices.</p></div><button class="add-to-cart" data-item="Mutton Keema Balls" data-price="480">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>5. Tandoori Chicken (Half) <span>₹360</span></h3><p>Charcoal-roasted clay oven spiced chicken.</p></div><button class="add-to-cart" data-item="Tandoori Chicken" data-price="360">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>6. Fish Tikka <span>₹420</span></h3><p>Boneless fish cubes marinated in yogurt & spices.</p></div><button class="add-to-cart" data-item="Fish Tikka" data-price="420">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>7. Chilli Chicken <span>₹310</span></h3><p>Indo-Chinese style crispy fried chicken in soy-chilli gravy.</p></div><button class="add-to-cart" data-item="Chilli Chicken" data-price="310">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>8. Apollo Fish <span>₹440</span></h3><p>Boneless fish fried and tossed in spicy curd garlic sauce.</p></div><button class="add-to-cart" data-item="Apollo Fish" data-price="440">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>9. Chicken Drumsticks <span>₹380</span></h3><p>Crispy fried chicken legs tossed in hot sauce.</p></div><button class="add-to-cart" data-item="Chicken Drumsticks" data-price="380">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>10. Egg Pepper Fry <span>₹180</span></h3><p>Hard-boiled eggs tossed with crushed black pepper & curry leaves.</p></div><button class="add-to-cart" data-item="Egg Pepper Fry" data-price="180">Add to Cart</button></div>
+        </section>
+
+        <!-- MAIN COURSE (VEG 10 + NON-VEG 10) -->
+        <section id="main-course" class="menu-category" style="display: none;">
+            <h2>Main Course</h2>
+
+            <div class="sub-header veg">🟢 Vegetarian Main Course</div>
+            <div class="menu-item"><div><h3>1. Gutti Vankaya Kura <span>₹299</span></h3><p>Stuffed brinjal curry in roasted peanut & sesame gravy.</p></div><button class="add-to-cart" data-item="Gutti Vankaya Kura" data-price="299">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>2. Pappu Charu & Rice <span>₹199</span></h3><p>Comforting Andhra lentil soup served with ghee & rice.</p></div><button class="add-to-cart" data-item="Pappu Charu & Rice" data-price="199">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>3. Paneer Butter Masala <span>₹320</span></h3><p>Soft paneer cubes in rich tomato cashew butter gravy.</p></div><button class="add-to-cart" data-item="Paneer Butter Masala" data-price="320">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>4. Veg Dum Biryani <span>₹280</span></h3><p>Basmati rice slow cooked with fresh vegetables & herbs.</p></div><button class="add-to-cart" data-item="Veg Dum Biryani" data-price="280">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>5. Pesarattu Upma <span>₹140</span></h3><p>Whole green gram crepe filled with semolina upma.</p></div><button class="add-to-cart" data-item="Pesarattu Upma" data-price="140">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>6. Kadai Vegetable <span>₹260</span></h3><p>Mixed veggies cooked with whole spices in a wok.</p></div><button class="add-to-cart" data-item="Kadai Vegetable" data-price="260">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>7. Dal Tadka & Jeera Rice <span>₹220</span></h3><p>Yellow lentils tempered with cumin & ghee served with cumin rice.</p></div><button class="add-to-cart" data-item="Dal Tadka & Jeera Rice" data-price="220">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>8. Tomato Pappu & Rice <span>₹180</span></h3><p>Traditional Andhra tangy tomato toor dal with rice.</p></div><button class="add-to-cart" data-item="Tomato Pappu & Rice" data-price="180">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>9. Malai Kofta <span>₹340</span></h3><p>Potato paneer dumplings in cream rich gravy.</p></div><button class="add-to-cart" data-item="Malai Kofta" data-price="340">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>10. Mushroom Masala <span>₹290</span></h3><p>Fresh button mushrooms cooked in onion tomato spicy gravy.</p></div><button class="add-to-cart" data-item="Mushroom Masala" data-price="290">Add to Cart</button></div>
+
+            <div class="sub-header nonveg">🔴 Non-Vegetarian Main Course</div>
+            <div class="menu-item"><div><h3>1. Andhra Chicken Biryani <span>₹380</span></h3><p>Spicy dum basmati rice cooked with chicken pieces.</p></div><button class="add-to-cart" data-item="Andhra Chicken Biryani" data-price="380">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>2. Gongura Mutton Curry <span>₹499</span></h3><p>Mutton slow-cooked in tangy sorrel leaf gravy.</p></div><button class="add-to-cart" data-item="Gongura Mutton Curry" data-price="499">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>3. Natu Kodi Pulusu <span>₹450</span></h3><p>Country chicken curry cooked in Rayalaseema spices.</p></div><button class="add-to-cart" data-item="Natu Kodi Pulusu" data-price="450">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>4. Chepala Pulusu (Fish Curry) <span>₹420</span></h3><p>Traditional tamarind-based spicy Andhra fish curry.</p></div><button class="add-to-cart" data-item="Chepala Pulusu" data-price="420">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>5. Butter Chicken <span>₹390</span></h3><p>Tandoori chicken in sweet creamy tomato butter gravy.</p></div><button class="add-to-cart" data-item="Butter Chicken" data-price="390">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>6. Mutton Dum Biryani <span>₹520</span></h3><p>Aromatic basmati rice layered with tender mutton masala.</p></div><button class="add-to-cart" data-item="Mutton Dum Biryani" data-price="520">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>7. Andhra Chicken Curry <span>₹340</span></h3><p>Homestyle spicy chicken curry with Guntur red chillies.</p></div><button class="add-to-cart" data-item="Andhra Chicken Curry" data-price="340">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>8. Egg Curry <span>₹220</span></h3><p>Boiled eggs simmered in thick onion-tomato gravy.</p></div><button class="add-to-cart" data-item="Egg Curry" data-price="220">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>9. Chicken Tikka Masala <span>₹370</span></h3><p>Grilled chicken tikka pieces in rich spiced gravy.</p></div><button class="add-to-cart" data-item="Chicken Tikka Masala" data-price="370">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>10. Crab Curry (Peethala Pulusu) <span>₹580</span></h3><p>Fresh crab cooked in spicy Andhra tamarind masala.</p></div><button class="add-to-cart" data-item="Crab Curry" data-price="580">Add to Cart</button></div>
+        </section>
+
+        <!-- DESSERTS (20 Items) -->
+        <section id="desserts" class="menu-category" style="display: none;">
+            <h2>🍰 Desserts (20 Items)</h2>
+            <div class="menu-item"><div><h3>1. Pootharekulu <span>₹199</span></h3><p>Rice paper sweet stuffed with jaggery and dry fruits.</p></div><button class="add-to-cart" data-item="Pootharekulu" data-price="199">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>2. Double Ka Meetha <span>₹180</span></h3><p>Fried bread pudding soaked in saffron milk & nuts.</p></div><button class="add-to-cart" data-item="Double Ka Meetha" data-price="180">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>3. Bobbatlu (Holige) <span>₹150</span></h3><p>Sweet flatbread with chana dal & jaggery filling.</p></div><button class="add-to-cart" data-item="Bobbatlu" data-price="150">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>4. Ariselu <span>₹120</span></h3><p>Rice flour & jaggery fried sweet with sesame seeds.</p></div><button class="add-to-cart" data-item="Ariselu" data-price="120">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>5. Gulab Jamun <span>₹99</span></h3><p>Soft milk solid balls soaked in rose cardamom sugar syrup.</p></div><button class="add-to-cart" data-item="Gulab Jamun" data-price="99">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>6. Rasamalai <span>₹140</span></h3><p>Soft cottage cheese patties soaked in chilled saffron milk.</p></div><button class="add-to-cart" data-item="Rasamalai" data-price="140">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>7. Chocolate Cake <span>₹399</span></h3><p>Rich chocolate sponge cake with creamy frosting.</p></div><button class="add-to-cart" data-item="Chocolate Cake" data-price="399">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>8. Cheesecake <span>₹499</span></h3><p>Classic cheesecake with graham cracker crust.</p></div><button class="add-to-cart" data-item="Cheesecake" data-price="499">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>9. Tiramisu <span>₹599</span></h3><p>Italian coffee-flavored dessert with cocoa dusting.</p></div><button class="add-to-cart" data-item="Tiramisu" data-price="599">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>10. Ice Cream Sundae <span>₹299</span></h3><p>Vanilla ice cream topped with chocolate syrup & nuts.</p></div><button class="add-to-cart" data-item="Ice Cream Sundae" data-price="299">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>11. Fruit Tart <span>₹399</span></h3><p>Delicious tart filled with custard and fresh fruits.</p></div><button class="add-to-cart" data-item="Fruit Tart" data-price="399">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>12. Warm Fudgy Brownie <span>₹349</span></h3><p>Served warm with a scoop of vanilla ice cream.</p></div><button class="add-to-cart" data-item="Warm Fudgy Brownie" data-price="349">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>13. Apple Pie <span>₹399</span></h3><p>Classic spiced apple pie served warm.</p></div><button class="add-to-cart" data-item="Apple Pie" data-price="399">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>14. Milk Cake <span>₹349</span></h3><p>Rich grainy sweet made with condensed milk.</p></div><button class="add-to-cart" data-item="Milk Cake" data-price="349">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>15. Caramel Pudding <span>₹299</span></h3><p>Silky smooth custard topped with caramel syrup.</p></div><button class="add-to-cart" data-item="Caramel Pudding" data-price="299">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>16. Jalebi with Rabri <span>₹180</span></h3><p>Crispy hot syrup jalebis served with thick rabri.</p></div><button class="add-to-cart" data-item="Jalebi with Rabri" data-price="180">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>17. Kheer (Payasam) <span>₹120</span></h3><p>Rice and milk pudding flavored with cardamom & cashews.</p></div><button class="add-to-cart" data-item="Kheer" data-price="120">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>18. Gajar Ka Halwa <span>₹160</span></h3><p>Grated carrot pudding cooked in ghee, milk, and khoya.</p></div><button class="add-to-cart" data-item="Gajar Ka Halwa" data-price="160">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>19. Mysore Pak <span>₹130</span></h3><p>Rich melt-in-the-mouth ghee sweet made from gram flour.</p></div><button class="add-to-cart" data-item="Mysore Pak" data-price="130">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>20. Kulfi Falooda <span>₹150</span></h3><p>Traditional pistachio kulfi served with falooda noodles.</p></div><button class="add-to-cart" data-item="Kulfi Falooda" data-price="150">Add to Cart</button></div>
+        </section>
+
+        <!-- DRINKS (20 Items) -->
+        <section id="drinks" class="menu-category" style="display: none;">
+            <h2>🥤 Drinks (20 Items)</h2>
+            <div class="menu-item"><div><h3>1. Spiced Majjiga (Buttermilk) <span>₹50</span></h3><p>Chilled buttermilk seasoned with ginger & chillies.</p></div><button class="add-to-cart" data-item="Spiced Majjiga" data-price="50">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>2. Bellam Panakam <span>₹60</span></h3><p>Jaggery drink with pepper and cardamom.</p></div><button class="add-to-cart" data-item="Bellam Panakam" data-price="60">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>3. Badam Milk <span>₹90</span></h3><p>Chilled almond saffron milk.</p></div><button class="add-to-cart" data-item="Badam Milk" data-price="90">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>4. Coca Cola <span>₹99</span></h3><p>Refreshing chilled cola.</p></div><button class="add-to-cart" data-item="Coca Cola" data-price="99">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>5. Fresh Lemonade <span>₹129</span></h3><p>Freshly squeezed lemon soda.</p></div><button class="add-to-cart" data-item="Fresh Lemonade" data-price="129">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>6. Mango Lassi <span>₹140</span></h3><p>Thick sweet yogurt smoothie blended with ripe mangoes.</p></div><button class="add-to-cart" data-item="Mango Lassi" data-price="140">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>7. Sweet Lassi <span>₹110</span></h3><p>Traditional Punjabi style sweet churned yogurt drink.</p></div><button class="add-to-cart" data-item="Sweet Lassi" data-price="110">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>8. Fresh Orange Juice <span>₹199</span></h3><p>100% natural freshly squeezed orange juice.</p></div><button class="add-to-cart" data-item="Fresh Orange Juice" data-price="199">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>9. Watermelon Juice <span>₹160</span></h3><p>Hydrating fresh watermelon juice.</p></div><button class="add-to-cart" data-item="Watermelon Juice" data-price="160">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>10. Cold Coffee with Ice Cream <span>₹180</span></h3><p>Blended espresso coffee topped with vanilla ice cream.</p></div><button class="add-to-cart" data-item="Cold Coffee" data-price="180">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>11. South Indian Filter Coffee <span>₹60</span></h3><p>Authentic hot frothed filter coffee.</p></div><button class="add-to-cart" data-item="Filter Coffee" data-price="60">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>12. Masala Chai <span>₹49</span></h3><p>Hot Indian tea brewed with aromatic spices.</p></div><button class="add-to-cart" data-item="Masala Chai" data-price="49">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>13. Virgin Mojito <span>₹170</span></h3><p>Refreshing mocktail with fresh mint, lime, and soda.</p></div><button class="add-to-cart" data-item="Virgin Mojito" data-price="170">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>14. Blue Lagoon Mocktail <span>₹180</span></h3><p>Chilled blue curacao beverage with lemon soda.</p></div><button class="add-to-cart" data-item="Blue Lagoon Mocktail" data-price="180">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>15. Chocolate Milkshake <span>₹190</span></h3><p>Rich creamy chocolate milkshake with chocolate syrup.</p></div><button class="add-to-cart" data-item="Chocolate Milkshake" data-price="190">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>16. Strawberry Milkshake <span>₹180</span></h3><p>Thick blended strawberry shake.</p></div><button class="add-to-cart" data-item="Strawberry Milkshake" data-price="180">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>17. Tender Coconut Water <span>₹70</span></h3><p>100% natural fresh tender coconut water.</p></div><button class="add-to-cart" data-item="Tender Coconut Water" data-price="70">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>18. Sprite <span>₹89</span></h3><p>Chilled lemon-lime soda.</p></div><button class="add-to-cart" data-item="Sprite" data-price="89">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>19. Thums Up <span>₹89</span></h3><p>Strong carbonated cola drink.</p></div><button class="add-to-cart" data-item="Thums Up" data-price="89">Add to Cart</button></div>
+            <div class="menu-item"><div><h3>20. Packaged Mineral Water <span>₹49</span></h3><p>1 Liter purified mineral water bottle.</p></div><button class="add-to-cart" data-item="Mineral Water" data-price="49">Add to Cart</button></div>
+        </section>
+
+        <!-- CART SECTION -->
+        <div class="cart">
+            <h2>Your Cart</h2>
+            <div id="cart-items">Your cart is currently empty.</div>
+            <div id="total-amount" class="total-amount">Total: ₹0</div>
+            <button id="clear-cart">Clear Cart</button>
+            <button id="confirm-order">Confirm Order</button>
+        </div>
+
+        <!-- ORDER CONFIRMATION MODAL -->
+        <div id="order-confirmation" style="display: none;">
+            <h2>Order Summary</h2>
+            <pre id="order-details" style="font-family: inherit; background: #f8f9fa; padding: 10px; border-radius: 4px;"></pre>
+            <button class="btn-whatsapp" onclick="sendOrder()">Place Order</button>
+            <button class="btn-ok" id="ok-button">Close</button>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Delicious Bites. All rights reserved.</p>
+            <div class="terms">
+                <h3>Terms and Conditions</h3>
+                <p>All orders are subject to availability. Prices are subject to change without notice.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Authentication & Session Handling Script -->
+    <script>
+        const sessionData = localStorage.getItem("activeSession");
+
+        if (!sessionData) {
+            alert("Session expired or invalid! Please log in.");
+            window.location.href = "login page.html";
+        }
+
+        const currentUser = JSON.parse(sessionData);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const userDisplay = document.getElementById("userInfoDisplay");
+            if (userDisplay && currentUser) {
+                userDisplay.innerHTML = `Welcome, <b>${currentUser.name}</b> | Table: <b>${currentUser.table}</b> | Phone: <b>${currentUser.phone}</b>`;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem("activeSession");
+            window.location.href = "login page.html";
+        }
+    </script>
+
+    <!-- Cart & Ordering Logic Script -->
+    <script>
+        const cart = {};
+
+        function showCategory(category) {
+            const categories = document.querySelectorAll('.menu-category');
+            categories.forEach(cat => cat.style.display = 'none');
+
+            const selectedCat = document.getElementById(category);
+            if (selectedCat) selectedCat.style.display = 'block';
+        }
+
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (Object.keys(cart).length === 0) {
+                cartItemsContainer.innerText = 'Your cart is currently empty.';
+                document.getElementById('total-amount').innerText = `Total: ₹0`;
+                return;
+            }
+
+            for (const item in cart) {
+                const quantity = cart[item].quantity;
+                const price = cart[item].price;
+                const totalPrice = quantity * price;
+                total += totalPrice;
+                cartItemsContainer.innerHTML += `
+                    <div style="margin-bottom: 8px;">
+                        <b>${item}</b> (x${quantity}) - ₹${totalPrice} 
+                        <button class="remove-button" onclick="removeFromCart('${item}')">Remove</button>
+                    </div>
+                `;
+            }
+            document.getElementById('total-amount').innerText = `Total: ₹${total}`;
+        }
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.getAttribute('data-item');
+                const price = parseInt(button.getAttribute('data-price'));
+
+                if (cart[item]) {
+                    cart[item].quantity += 1;
+                } else {
+                    cart[item] = { price: price, quantity: 1 };
+                }
+                updateCart();
+            });
+        });
+
+        function removeFromCart(item) {
+            if (cart[item]) {
+                cart[item].quantity -= 1;
+                if (cart[item].quantity <= 0) {
+                    delete cart[item];
+                }
+                updateCart();
+            }
+        }
+
+        document.getElementById('clear-cart').addEventListener('click', () => {
+            for (const item in cart) {
+                delete cart[item];
+            }
+            updateCart();
+        });
+
+        document.getElementById('confirm-order').addEventListener('click', () => {
+            if (Object.keys(cart).length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const orderNumber = Math.floor(Math.random() * 900000) + 100000;
+            let orderDetails = `Table Number: ${currentUser.table}\nCustomer: ${currentUser.name} (${currentUser.phone})\nOrder ID: #${orderNumber}\n\nItems:\n`;
+
+            for (const item in cart) {
+                const quantity = cart[item].quantity;
+                const price = cart[item].price;
+                orderDetails += `- ${item} x${quantity} (₹${price * quantity})\n`;
+            }
+
+            const totalSum = document.getElementById('total-amount').innerText.replace('Total: ₹', '');
+            orderDetails += `\nTotal Amount: ₹${totalSum}`;
+
+            document.getElementById('order-details').innerText = orderDetails;
+            document.getElementById('order-confirmation').style.display = 'block';
+        });
+
+        document.getElementById('ok-button').addEventListener('click', () => {
+            document.getElementById('order-confirmation').style.display = 'none';
+        });
+
+        function sendOrder() {
+            if (Object.keys(cart).length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            const orderNumber = Math.floor(Math.random() * 900000) + 100000;
+            let itemsList = [];
+            let totalItemsCount = 0;
+            let totalAmount = 0;
+
+            for (const item in cart) {
+                const qty = cart[item].quantity;
+                const price = cart[item].price;
+                itemsList.push(`${item} (x${qty}) - ₹${price * qty}`);
+                totalItemsCount += qty;
+                totalAmount += (price * qty);
+            }
+
+            const newOrder = {
+                orderNumber: orderNumber,
+                tableNumber: currentUser.table,
+                customerPhone: currentUser.phone,
+                customerName: currentUser.name,
+                totalItems: totalItemsCount,
+                totalAmount: totalAmount,
+                items: itemsList,
+                status: "Pending",
+                timestamp: new Date().toLocaleTimeString()
+            };
+
+            let existingOrders = JSON.parse(localStorage.getItem('confirmedOrders')) || [];
+            existingOrders.push(newOrder);
+            localStorage.setItem('confirmedOrders', JSON.stringify(existingOrders));
+
+            alert("Order placed successfully! Sent to kitchen.");
+
+            for (const item in cart) {
+                delete cart[item];
+            }
+            updateCart();
+            document.getElementById('order-confirmation').style.display = 'none';
+        }
+
+        // Show Starters by default
+        showCategory('starters');
+    </script>
+</body>
+</html>
